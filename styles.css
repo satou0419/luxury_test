@@ -782,3 +782,8 @@ h1 {
 .off-canvas__content ul li:hover {
     color: rgb(64, 64, 64);
 }
+
+a {
+    text-decoration: none;
+    color: inherit;
+}

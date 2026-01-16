@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        />
+
+        <link rel="stylesheet" href="styles.css" />
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+        ></script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Marci Metzger</title>
+    </head>
+
+    <body x-data="offcanvas()">
+        <!-- OFF CANVAS -->
+        <div
+            class="off-canvas"
+            :class="{ 'open': isOpen }"
+            @click.self="toggle()"
+        >
+            <div class="off-canvas__content">
+                <span class="close" @click="toggle()">✕</span>
+                <ul>
+                    <li>HOME</li>
+                    <li>LISTINGS</li>
+                    <li>LET'S MOVE</li>
+                    <li>ABOUT US</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NAV -->
+        <div class="nav">
+            <div
+                @click="toggle()"
+                style="
+                    cursor: pointer;
+                    font-size: 24px;
+                    color: rgb(143, 110, 110);
+                "
+            >
+                &#9776;
+            </div>
+            <div class="nav__logo">
+                <img class="img__logo" src="images/logo.webp" />
+                <div class="box"></div>
+            </div>
+            <div></div>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hero__image"></div>
+            <div class="hero__content">
+                <p style="font-size: 22px">
+                    MARCI METZGER - THE RIDGE REALTY GROUP
+                </p>
+                <h1>PAHRUMP REALTOR</h1>
+                <button>CALL NOW</button>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="profile">
+            <span class="title">MARCI METZGER</span>
+            <div class="profile__content">
+                <img src="images/profile.webp" />
+                <span style="font-size: 22px"
+                    >REALTOR FOR NEARLY 3 DECADES!</span
+                >
+                <span>206-919-6886</span>
+            </div>
+        </div>
+
+        <!-- CARD -->
+
+        <div class="pdp">
+            <span
+                class="title"
+                style="
+                    margin-bottom: 100px;
+                    font-family: 'Cinzel', Georgia, serif;
+                    color: rgb(22, 22, 22);
+                "
+                >GET IT SOLD</span
+            >
+            <div
+                class="card"
+                x-data="card({
+                imagePath: '/images/card-1.webp',
+                title: 'Top Residential Sales Last 5 Years',
+                description: `We helped nearly 90 clients in 2021, and closed 28.5 million in sales!
+                Our team works hard everyday to grow and learn,
+                so that we may continue to excel in our market.
+                Our clients deserve our best, & we want to make sure our best is better every year.`
+            })"
+            >
+                <div class="card__image" :style="imageStyle"></div>
+                <div class="card__details">
+                    <h4 x-text="title"></h4>
+                    <p x-text="description"></p>
+                </div>
+            </div>
+
+            <div
+                class="card"
+                x-data="card({
+                imagePath: '/images/card-2.webp',
+                title: `Don't just list it...`,
+                description: `Get it SOLD! We exhaust every avenue to ensure our listings are at the fingertips of every possible buyer, getting you top dollar for your home.`
+            })"
+            >
+                <div class="card__details">
+                    <h4 x-text="title"></h4>
+                    <p x-text="description"></p>
+                </div>
+                <div class="card__image" :style="imageStyle"></div>
+            </div>
+
+            <div
+                class="card"
+                x-data="card({
+                imagePath: '/images/card-3.webp',
+                title: 'Guide to Buyers',
+                description: `Nobody knows the market like we do. Enjoy having a pro at your service. Market analysis, upgrades lists, contractors on speed dial, & more!`
+            })"
+            >
+                <div class="card__image" :style="imageStyle"></div>
+                <div class="card__details">
+                    <h4 x-text="title"></h4>
+                    <p x-text="description"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-section" x-data="{}">
+            <span class="title" style="margin-bottom: 80px"
+                >Find Your Dream Home</span
+            >
+
+            <div class="search__content">
+                <span class="header">SEARCH LISTINGS</span>
+
+                <!-- ROW 1: Location, Type, Sort -->
+                <div class="filters">
+                    <!-- Location -->
+                    <div x-data="{ open: false }" class="filter">
+                        <span>Location</span>
+                        <button @click="open = !open" type="button">
+                            Select Location
+                            <span :class="{ 'rotate': open }">⌄</span>
+                        </button>
+                        <div
+                            class="dropdown"
+                            x-show="open"
+                            x-transition
+                            @click.outside="open = false"
+                        ></div>
+                    </div>
+
+                    <!-- Type -->
+                    <div x-data="{ open: false }" class="filter">
+                        <span>Type</span>
+                        <button @click="open = !open" type="button">
+                            Select Type
+                            <span :class="{ 'rotate': open }">⌄</span>
+                        </button>
+                        <div
+                            class="dropdown"
+                            x-show="open"
+                            x-transition
+                            @click.outside="open = false"
+                        ></div>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div x-data="{ open: false }" class="filter">
+                        <span>Sort By</span>
+                        <button @click="open = !open" type="button">
+                            Select Sort
+                            <span :class="{ 'rotate': open }">⌄</span>
+                        </button>
+                        <div
+                            class="dropdown"
+                            x-show="open"
+                            x-transition
+                            @click.outside="open = false"
+                        ></div>
+                    </div>
+                </div>
+
+                <!-- ROW 2: Bedrooms, Baths, Min/Max Price, Send -->
+                <div class="filters-row-2">
+                    <!-- Bedrooms -->
+                    <div x-data="{ open: false }" class="filter">
+                        <span>Bedrooms</span>
+                        <button @click="open = !open">
+                            Any Numbers
+                            <span :class="{ 'rotate': open }">⌄</span>
+                        </button>
+                        <div
+                            class="dropdown"
+                            x-show="open"
+                            x-transition
+                            @click.outside="open = false"
+                        >
+                            <div>Studio</div>
+                            <div>1+</div>
+                            <div>2+</div>
+                            <div>3+</div>
+                            <div>4+</div>
+                            <div>5+</div>
+                            <div>6+</div>
+                        </div>
+                    </div>
+
+                    <!-- Baths -->
+                    <div x-data="{ open: false }" class="filter">
+                        <span>Baths</span>
+                        <button @click="open = !open">
+                            Any Numbers
+                            <span :class="{ 'rotate': open }">⌄</span>
+                        </button>
+                        <div
+                            class="dropdown"
+                            x-show="open"
+                            x-transition
+                            @click.outside="open = false"
+                        >
+                            <div>Studio</div>
+                            <div>1+</div>
+                            <div>2+</div>
+                            <div>3+</div>
+                            <div>4+</div>
+                            <div>5+</div>
+                            <div>6+</div>
+                        </div>
+                    </div>
+
+                    <!-- Min Price -->
+                    <div class="filter">
+                        <span>Min Price</span>
+                        <input type="number" placeholder="0" />
+                    </div>
+
+                    <!-- Max Price -->
+                    <div class="filter">
+                        <span>Max Price</span>
+                        <input type="number" placeholder="0" />
+                    </div>
+
+                    <!-- SEND NOW -->
+                    <button class="send-button">SEARCH NOW</button>
+                </div>
+            </div>
+            <div class="black"></div>
+        </div>
+
+        <div class="widget">
+            <div class="widget__content">
+                <img src="images/w1.webp" />
+                <img src="images/w2.webp" />
+                <img src="images/w3.webp" />
+                <img src="images/w4.webp" />
+            </div>
+        </div>
+
+        <div class="gallery">
+            <span class="gallery-title title" style="margin-bottom: 80px"
+                >PHOTO GALLERY</span
+            >
+
+            <div class="carousel-wrapper">
+                <div class="inner-wrapper">
+                    <div class="peek left"></div>
+                    <img class="main" src="images/s1.webp" />
+                    <div class="peek right"></div>
+                </div>
+
+                <!-- Navigation -->
+                <button class="carousel-nav prev-btn">‹</button>
+                <button class="carousel-nav next-btn">›</button>
+            </div>
+
+            <div class="thumbnails">
+                <img src="images/s1.webp" class="thumb active" />
+                <img src="images/s2.webp" class="thumb" />
+                <img src="images/s3.webp" class="thumb" />
+                <img src="images/s4.webp" class="thumb" />
+                <img src="images/s5.webp" class="thumb" />
+                <img src="images/s6.webp" class="thumb" />
+                <img src="images/s7.webp" class="thumb" />
+            </div>
+        </div>
+
+        <div class="services">
+            <span class="title" style="padding-bottom: 100px"
+                >Our Services</span
+            >
+            <div class="services__wrapper">
+                <div class="services__content">
+                    <img src="images/serv1.webp" />
+                    <span>Real Estate Done Right </span>
+                    <span
+                        >Nervous about your property adventure? Don’t be.
+                        Whether you're getting ready to buy or sell your
+                        residence, looking at investment properties, or just
+                        curious about the markets, our team ensures you get the
+                        best experience possible!
+                    </span>
+                </div>
+
+                <div class="services__content">
+                    <img src="images/serv2.webp" />
+                    <span>Commercial & Residential </span>
+                    <span
+                        >Large or small, condo or mansion, we can find it and
+                        get at the price that's right. Fixer-uppers? Luxury? We
+                        can help with all of it! We live, work, and play in this
+                        community. Happy to help you find where to put you
+                        hard-earned dollars.
+                    </span>
+                </div>
+
+                <div class="services__content">
+                    <img src="images/serv3.webp" style="border-radius: 50%" />
+                    <span>Rely on Expertise </span>
+                    <span
+                        >If you have questions about affordability, credit, and
+                        loan options, trust us to connect you with the right
+                        people to get the answers you need in a timely fashion.
+                        We make sure you feel confident and educated every step
+                        of the way.
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="social">
+            <div class="social__container">
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="#" aria-label="Yelp">
+                    <i class="fa-brands fa-yelp"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="contact">
+            <span class="title">CALL OR VISIT</span>
+
+            <div class="contact__container">
+                <!-- LEFT -->
+                <div class="form">
+                    <span>Send Message</span>
+                    <input type="text" placeholder="Your Name" />
+                    <input type="text" placeholder="Your Email" />
+                    <textarea placeholder="Message"></textarea>
+                    <button>SEND</button>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="contact__info" x-data="{ openHours: false }">
+                    <button class="whatsapp" style="border-radius: 20px">
+                        <i
+                            class="fa-brands fa-whatsapp"
+                            style="background-color: green"
+                        ></i>
+                        <span>Message on WhatsApp</span>
+                    </button>
+
+                    <span class="name"
+                        >Marci Metzger - THE RIDGE REALTY GROUP</span
+                    >
+                    <span class="address">
+                        3190 HW-160, Suite F, Pahrump, Nevada 89048, United
+                        States
+                    </span>
+                    <span class="phone">(206) 919-6886</span>
+
+                    <span class="label">Office Hours</span>
+
+                    <!-- DROPDOWN TRIGGER -->
+                    <button
+                        class="hours-trigger"
+                        @click="openHours = !openHours"
+                        type="button"
+                    >
+                        Open today 08:00 am – 07:00 pm
+                        <span :class="{ 'rotate': openHours }">⌄</span>
+                    </button>
+
+                    <!-- DROPDOWN -->
+                    <div
+                        class="hours-dropdown"
+                        x-show="openHours"
+                        x-transition
+                        @click.outside="openHours = false"
+                    >
+                        <div><strong>Mon</strong> 08:00 am – 07:00 pm</div>
+                        <div><strong>Tue</strong> 08:00 am – 07:00 pm</div>
+                        <div><strong>Wed</strong> 08:00 am – 07:00 pm</div>
+                        <div><strong>Thu</strong> 08:00 am – 07:00 pm</div>
+                        <div><strong>Fri</strong> 08:00 am – 07:00 pm</div>
+                        <div><strong>Sat</strong> 08:00 am – 07:00 pm</div>
+                        <div><strong>Sun</strong> 08:00 am – 07:00 pm</div>
+                    </div>
+
+                    <span class="summary">Open daily 8:00 am – 7:00 pm</span>
+                    <span class="note">
+                        Appointments outside office hours available upon
+                        request. Just call!
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <iframe
+            src="https://www.google.com/maps?q=3190+HW-160,+Suite+F,+Pahrump,+Nevada+89048,+United+States&output=embed"
+            width="100%"
+            height="650"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+
+        <div class="footer">
+            <div class="arrow"></div>
+            <div class="social__container">
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="#" aria-label="Yelp">
+                    <i class="fa-brands fa-yelp"></i>
+                </a>
+            </div>
+
+            <span style="color: rgb(150, 150, 150); font-size: 12px"
+                >Copyright © 2023 Marci METZGER Homes - All Rights
+                Reserved</span
+            >
+        </div>
+        <!-- ALPINE LOGIC -->
+        <script>
+            const images = [
+                "images/s1.webp",
+                "images/s2.webp",
+                "images/s3.webp",
+                "images/s4.webp",
+                "images/s5.webp",
+                "images/s6.webp",
+                "images/s7.webp",
+            ]
+
+            const mainImg = document.querySelector(".main")
+            const leftPeek = document.querySelector(".peek.left")
+            const rightPeek = document.querySelector(".peek.right")
+            const thumbnails = document.querySelectorAll(".thumb")
+            const prevBtn = document.querySelector(".carousel-nav.prev-btn")
+            const nextBtn = document.querySelector(".carousel-nav.next-btn")
+
+            let index = 0
+
+            function updateCarousel() {
+                const lastIndex = images.length - 1
+                const prevIndex = index === 0 ? lastIndex : index - 1
+                const nextIndex = index === lastIndex ? 0 : index + 1
+
+                mainImg.src = images[index]
+                leftPeek.style.backgroundImage = `linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(0, 0, 0, 0.3) 100%
+    ),url(${images[prevIndex]})`
+                rightPeek.style.backgroundImage = `linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(0, 0, 0, 0.3) 100%
+    ),url(${images[nextIndex]})`
+
+                thumbnails.forEach((t) => t.classList.remove("active"))
+                thumbnails[index].classList.add("active")
+            }
+
+            // Navigation buttons
+            nextBtn.addEventListener("click", () => {
+                index = (index + 1) % images.length
+                updateCarousel()
+            })
+
+            prevBtn.addEventListener("click", () => {
+                index = (index - 1 + images.length) % images.length
+                updateCarousel()
+            })
+
+            // Click thumbnails
+            thumbnails.forEach((thumb, i) => {
+                thumb.addEventListener("click", () => {
+                    index = i
+                    updateCarousel()
+                })
+            })
+
+            // Click peeks
+            leftPeek.addEventListener("click", () => {
+                index = (index - 1 + images.length) % images.length
+                updateCarousel()
+            })
+
+            rightPeek.addEventListener("click", () => {
+                index = (index + 1) % images.length
+                updateCarousel()
+            })
+
+            // Initialize
+            updateCarousel()
+
+            document.addEventListener("alpine:init", () => {
+                Alpine.data("card", (data = {}) => ({
+                    imagePath: data.imagePath ?? "",
+                    title: data.title ?? "",
+                    description: data.description ?? "",
+                    get imageStyle() {
+                        return this.imagePath
+                            ? `background-image: url('${this.imagePath}')`
+                            : ""
+                    },
+                }))
+
+                Alpine.data("offcanvas", () => ({
+                    isOpen: false,
+                    toggle() {
+                        this.isOpen = !this.isOpen
+                    },
+                }))
+
+                Alpine.data("dropdown", () => ({
+                    isOpen: false,
+                    toggle() {
+                        this.isOpen = !this.isOpen
+                    },
+                }))
+            })
+        </script>
+    </body>
+</html>
